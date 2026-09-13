@@ -70,3 +70,19 @@ Screenshot of the interactive docs at /docs:
 Screenshot of the database opened in DB Browser for SQLite:
 
 ![Database viewer](db-browser-screenshot.png)
+
+## Docker & Postgres (Assignment BE-04)
+
+This project now runs Postgres in Docker instead of SQLite, using a repository pattern — the service and routes did not change, only the storage layer.
+
+### Run the whole stack
+
+This starts both the Postgres database and the API together. The API will be available at http://127.0.0.1:8000/docs
+
+### Environment variables
+
+Copy `.env.example` to `.env` and fill in your own values. `.env` is gitignored and never committed.
+
+### Persistence proof
+
+Created a task via POST /tasks, then restarted both the app and the Postgres container (`docker stop`/`docker start`, and app restart). The task was still present in GET /tasks afterward, confirming data survives restarts.
